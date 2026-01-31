@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <title>IMPAC2 | Catálogo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar" role="banner">
+    <div class="topbar__left">
+      <div class="topbar__cluster">
+        <button class="iconbtn" id="btnMenu" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false">☰</button>
+
+        <button class="iconbtn iconbtn--home" id="btnHome" type="button" aria-label="Ir a pantalla principal">
+          <span class="iconbtn__icon" aria-hidden="true">🏠</span>
+          <span class="iconbtn__label">Inicio</span>
+        </button>
+
+        <button class="iconbtn iconbtn--cats" id="btnCategories" type="button" aria-label="Ver categorías">
+          <span class="iconbtn__icon" aria-hidden="true">🏷️</span>
+          <span class="iconbtn__label">Categorías</span>
+        </button>
+      </div>
+
+      <div class="topbar__brand">
+        <div class="topbar__title">Elegí la tela</div>
+        <div class="topbar__subtitle muted">¿Para qué la necesitás?</div>
+      </div>
+    </div>
+
+    <div class="topbar__right">
+      <div class="search" role="search">
+        <span class="search__icon" aria-hidden="true">🔎</span>
+        <input id="searchInput" type="search" placeholder="Buscar tela, uso, color…" autocomplete="off" />
+        <button class="search__clear" id="clearSearch" type="button" title="Limpiar" aria-label="Limpiar búsqueda">✕</button>
+      </div>
+
+      <button class="iconbtn" id="btnDownload" type="button" aria-label="Ver catálogo (PDF)">⬇️</button>
+
+      <button class="basket basket--cart" id="btnBasket" type="button" aria-label="Carrito">
+        <span class="basket__icon" aria-hidden="true">🛒</span>
+        <span class="basket__label">Carrito</span>
+        <span class="basket__count" id="basketCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- DRAWER -->
+  <aside class="drawer" id="drawer" aria-label="Menú catálogo" aria-hidden="true">
+    <div class="drawer__panel">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">I2</div>
+        <div>
+          <div class="brand__name">IMPAC2</div>
+          <div class="brand__sub">Catálogo digital · Mayoristas</div>
+        </div>
+        <button class="iconbtn" id="btnClose" type="button" aria-label="Cerrar menú">✕</button>
+      </div>
+
+      <nav class="nav" aria-label="Navegación">
+        <button class="nav__item is-active" type="button" data-view="revista">🏠 Inicio</button>
+        <button class="nav__item" type="button" data-view="productos">🧵 Productos</button>
+        <button class="nav__item" type="button" data-view="categorias">🏷️ Categorías</button>
+        <button class="nav__item" type="button" data-view="contacto">💬 Contacto</button>
+
+        <div class="nav__divider" role="separator" aria-hidden="true"></div>
+
+        <button class="nav__item" type="button" id="menuDownload">⬇️ Ver catálogo (PDF)</button>
+      </nav>
+
+      <div class="drawer__cta">
+        <div class="card">
+          <div class="card__title">Venta mayorista</div>
+          <div class="card__text">Pedí lista, mínimos y stock por WhatsApp.</div>
+          <a class="btn btn--primary" id="btnWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="stage" role="main">
+    <section class="flow" aria-label="Pantalla principal">
+      <div class="flow__main">
+        <div class="pageCanvas" id="pageCanvas" aria-label="Contenido">
+          <div class="pageCanvas__overlay">
+            <div class="hotspots" id="hotspots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PDF viewer -->
+    <section id="pdfViewer" class="pdf-viewer is-hidden" aria-label="Catálogo PDF">
+      <div class="pdf-viewer__top">
+        <div class="pdf-viewer__title">Catálogo</div>
+        <button class="iconbtn" id="btnClosePdf" type="button" aria-label="Cerrar catálogo">✕</button>
+      </div>
+      <iframe id="pdfFrame" src="" title="Catálogo IMPAC2" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <!-- MODAL PRODUCTO -->
+  <dialog class="modal" id="productModal" aria-label="Detalle">
+    <div class="modal__head">
+      <div class="modal__headtxt">
+        <div class="modal__kicker muted">Elegí el color</div>
+        <div class="modal__title" id="mTitle">Producto</div>
+        <div class="modal__subtitle muted" id="mSub">Categoría</div>
+      </div>
+
+      <div class="modal__headActions" aria-label="Acciones del modal">
+        <button class="iconbtn iconbtn--cart" id="mCart" type="button" aria-label="Abrir carrito">
+          <span class="iconbtn__icon" aria-hidden="true">🛒</span>
+          <span class="iconbtn__label">Carrito</span>
+          <span class="basket__count" id="mCartCount">0</span>
+        </button>
+
+        <button class="iconbtn" id="mClose" type="button" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+
+    <div class="modal__body">
+      <div class="mhero" id="mHeroWrap"></div>
+      <div class="mname" id="mHeroName"></div>
+      <div class="specs" id="mSpecs"></div>
+      <div class="vblock" id="mColors"></div>
+
+      <div class="modal__actions">
+        <button class="btn btn--primary" id="btnAdd" type="button">Agregar al carrito</button>
+        <a class="btn" id="btnAsk" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+
+      <p class="hint">*Stock y mínimos se confirman por canal comercial.</p>
+    </div>
+  </dialog>
+
+  <!-- MODAL CARRITO -->
+  <dialog class="modal" id="basketModal" aria-label="Carrito">
+    <div class="modal__head">
+      <div>
+        <div class="modal__title">Carrito</div>
+        <div class="modal__subtitle muted">Armá tu lista y enviála por WhatsApp</div>
+      </div>
+      <button class="iconbtn" id="bClose" type="button" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="modal__body">
+      <div id="basketList" class="basketlist"></div>
+      <div class="modal__actions" style="margin-top:14px">
+        <button class="btn" id="bClear" type="button">Vaciar</button>
+        <a class="btn btn--primary" id="bSend" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

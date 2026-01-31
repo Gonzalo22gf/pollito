@@ -1,0 +1,51 @@
+{
+  "pages": [
+    {
+      "id": "cover",
+      "title": "IMPAC2 · Revista Digital",
+      "subtitle": "Venta mayorista · Tapicería · Marroquinería · Cortinería",
+      "bg": "assets/cover.jpg",
+      "hotspots": []
+    },
+    {
+      "id": "p1",
+      "title": "Panas destacadas",
+      "subtitle": "Suavidad, color y opciones mayoristas",
+      "bg": "assets/page-1.jpg",
+      "hotspots": [
+        {
+          "productId": "pana-impac",
+          "x": 20,
+          "y": 35,
+          "w": 25,
+          "h": 28,
+          "label": "Pana Impac"
+        },
+        {
+          "productId": "mica",
+          "x": 55,
+          "y": 32,
+          "w": 28,
+          "h": 30,
+          "label": "Mica"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Antidesgarro / Técnico",
+      "subtitle": "Resistencia, impermeabilidad y uso intensivo",
+      "bg": "assets/page-2.jpg",
+      "hotspots": [
+        {
+          "productId": "cordura-lisa",
+          "x": 38,
+          "y": 40,
+          "w": 30,
+          "h": 32,
+          "label": "Cordura Lisa"
+        }
+      ]
+    }
+  ]
+}
